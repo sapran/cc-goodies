@@ -33,5 +33,5 @@
 ## 5. Commit and archive
 
 - [x] 5.1 Commit the change on `develop`
-- [ ] 5.2 Archive the change and check the published requirement and scenario counts
-- [ ] 5.3 Commit the archive; do not push
+- [x] 5.2 Archive the change and check the published requirement and scenario counts — 9 requirements / 27 scenarios and 7 / 15, as expected
+- [x] 5.3 Commit the archive; do not push
