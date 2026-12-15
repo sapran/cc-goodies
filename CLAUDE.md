@@ -20,8 +20,6 @@ Claude Code plugins. Each lives under `plugins/<name>/` and is installable on it
 | `shell-guard` | hook + commands | cross-platform; PreToolUse/Bash guard: denies outright (`rm -rf ~`, `dd`/redirect to device, `mkfs`, fork bombs, `curl\|sh`, reboot/shutdown) and asks first via the permission prompt (`: >`, `chmod 777`, `eval`, `sudo`). Covers a typical `settings.json` shell deny list; catches plain-form accidents — deliberate evasion is out of scope (plan-mode backstop) |
 | `rtk-hook` | hook + commands | cross-platform; wraps `rtk hook claude` as a PreToolUse/Bash hook (no-ops if `rtk` absent). `/rtk-hook` is the control panel — pause/resume (`RTK_HOOK_DISABLE` in `~/.claude/rtk-hook.conf`) or remove a hand-wired `settings.json` duplicate; `/rtk-hook-uninstall` deletes the conf and offers to restore the hand-wired entry |
 | `session-finalise` | skill | cross-platform; auto-activating end-of-session checklist (durable memory, handoff, tracker updates, commit/stash, cleanup) plus `/session-finalise`, confirming every irreversible step. Writes nothing outside its dir, so `/plugin uninstall` is the full revert |
-| `project-scope` | skill + command | cross-platform (Claude Desktop MCP step macOS-only, degrades); auto-activating skill + `/project-scope <theme>` that scopes a project's plugins/MCPs/skills to a theme via consented project-scope install/uninstall + `.claude/settings.json` (skill overrides, denied MCPs, `skillListingBudgetFraction`). Project scope only; writes nothing outside its dir on install, so `/plugin uninstall` is the full revert |
-| `gpt-search` | skill + command | cross-platform; auto-activating skill + `/gpt-search <query>` for deep web research via the **Codex MCP** (`mcp__codex__codex`) prerequisite — ships **no `.mcp.json`** (user brings their own), degrades gracefully when absent. Checks a project-local `.claude/cache/search/` keyword cache before searching, then formats + caches the result. No hook; on-use cache is the only external write (user-clearable), so `/plugin uninstall` is the full revert. Migrated from a local skill |
 
 How `git-guard`, `shell-guard`, and the `settings.json` deny list compose into a layered
 shell-command defense is documented in [docs/shell-safety.md](docs/shell-safety.md) — keep
@@ -102,10 +100,9 @@ The best-practice audit ([docs/plugin-audit.md](docs/plugin-audit.md)) confirmed
 *intentional* marketplace conventions, not gaps — keep them this way:
 
 - **Thin alias commands omit `allowed-tools`.** A command whose body only delegates to a
-  skill (e.g. `/project-scope`) declares no `allowed-tools`: a command's
-  tool list does not gate the delegated skill, which runs under its own session permissions,
-  so an array there would constrain nothing. Commands that actually run tools still scope
-  `allowed-tools` tightly.
+  skill declares no `allowed-tools`: a command's tool list does not gate the delegated skill,
+  which runs under its own session permissions, so an array there would constrain nothing.
+  Commands that actually run tools still scope `allowed-tools` tightly.
 - **Plugins ship no per-plugin `LICENSE` file.** The repo-root `LICENSE` covers the whole
   monorepo; every `plugin.json` carries the SPDX `license` field. Add a per-plugin `LICENSE`
   only if a plugin is ever distributed standalone outside this marketplace.

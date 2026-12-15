@@ -7,6 +7,17 @@ project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-15
+
+### Removed
+
+- **`project-scope` plugin.** If you installed it, run `/plugin uninstall project-scope@cc-goodies`.
+  Uninstalling does not undo what it did when you ran it: the changes it made to a project's
+  `.claude/settings.json` (skill overrides, denied MCP servers, `skillListingBudgetFraction`)
+  stay until you revert them by hand, and so do the project-scope plugin uninstalls it made.
+- **`gpt-search` plugin.** If you installed it, run `/plugin uninstall gpt-search@cc-goodies`.
+  Its on-use cache `.claude/cache/search/` stays in your projects; delete it if you want.
+
 ## [0.16.0] - 2026-12-15
 
 ### Changed
