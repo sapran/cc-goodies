@@ -5,5 +5,7 @@ captured anything this phase might otherwise destroy.
 
 - **Temp/scratch files** created this session → list them → confirm → remove.
 - **Worktrees & branches** → `git worktree list`; identify merged/abandoned ones → confirm →
-  remove the worktree, **and** remove its corresponding Claude Code project dir
-  (`~/.claude/projects/<worktree-path-slug>/`, path with `/` → `-`).
+  remove. Where the harness itself created the worktree or checkout and has its own command to
+  remove it, use that command: it may hold a lock or bookkeeping a plain removal leaves behind.
+  Otherwise `git worktree remove`, without `--force`. If git refuses — uncommitted work, or a
+  lock held by a running session — leave it and report why.

@@ -17,7 +17,7 @@ with the user** which are throwaway versus keep before Cleanup deletes anything.
 
 ## Delegable to a subagent
 
-This is a noisy, read-only survey. Running it in a subagent keeps that noise out of the main
-context — the subagent returns a small structured summary instead. Whether to actually delegate
-is a judgment call (session size, how noisy the read would be), not a fixed rule to always or
-never delegate it.
+This is a noisy, read-only survey. Where the harness has subagents, running it in one keeps
+that noise out of the main context — the subagent returns a small structured summary instead.
+Whether to actually delegate is a judgment call (session size, how noisy the read would be),
+not a fixed rule to always or never delegate it.

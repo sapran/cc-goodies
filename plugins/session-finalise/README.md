@@ -1,22 +1,23 @@
 # session-finalise
 
-End-of-session housekeeping for Claude Code. One checklist that **orchestrates the systems
-you already have** — the per-project `memory/` store, the `remember` handoff skill, git, and
-whatever task trackers are wired — then cleans up after itself. It doesn't reimplement memory
-or handoffs; it drives them.
+End-of-session housekeeping for Claude Code and other agents that read Agent Skills. One
+checklist that **orchestrates the systems you already have** — the memory, handoff skill and
+task trackers your agent already has, plus git — then cleans up after itself. It doesn't
+reimplement memory or handoffs; it drives them.
 
 Core principle: **preserve work before deleting anything, and confirm every irreversible step.**
 
 ## How to invoke
 
-Two entry points, same checklist:
+Two ways to start it, one skill:
 
-- **Type `/session-finalise`** — the command, invoked by name. Pass optional notes, e.g.
+- **Type `/session-finalise`** — runs the skill by name (full form:
+  `/session-finalise:session-finalise`). Pass optional notes, e.g.
   `/session-finalise skip cleanup` or `/session-finalise write a handoff`.
-- **Just say it** — the bundled skill **auto-activates** when you signal a wrap-up ("let's
+- **Just say it** — the skill **auto-activates** when you signal a wrap-up ("let's
   wrap up", "we're done for today", "save state before I stop") or when loose ends are
   dangling (unsaved facts, uncommitted work, scratch files, stale worktrees, un-updated
-  tracker tasks). Skills are model-invoked, so you don't have to remember the command.
+  tracker tasks). Skills are model-invoked, so you don't have to remember the name.
 
 ## What it does
 
@@ -37,8 +38,8 @@ is written in full prose** — those are the moments you must read carefully.
 /plugin install session-finalise@cc-goodies
 ```
 
-The command and the auto-activating skill are available on install (restart or `/hooks`/
-`/reload-plugins` to load them the first time).
+The skill is available on install (restart or `/hooks`/`/reload-plugins` to load it the first
+time).
 
 ## Uninstall
 
@@ -50,12 +51,32 @@ This plugin writes **nothing outside its own directory** — no `settings.json` 
 config files, no durable external state — so there is no dedicated `/…-uninstall` to run.
 `/plugin uninstall` removes it completely (same as `voice-notify`).
 
+## Other agents
+
+The skill follows the [Agent Skills](https://agentskills.io) format and requires no
+Claude-Code-only tool, so it also runs in other agents that read that format.
+
+**Install:** copy `skills/session-finalise/` from this plugin into the agent's skills
+directory. `~/.agents/skills/` is read by Codex CLI, OpenCode and omp.
+
+**Uninstall:** delete the copied `session-finalise/` folder.
+
+| Agent | Start it by name |
+|---|---|
+| Claude Code | `/session-finalise` |
+| omp | `/skill:session-finalise` |
+| Codex CLI | `$session-finalise` |
+| OpenCode | `@session-finalise` |
+
+Codex CLI 0.176.0 and later does not show skill descriptions to the model by default, so
+there the skill starts reliably only when you name it.
+
 ## Requirements
 
 - **`git`** — the Orient and Commit/stash phases shell out to it.
-- A project **`memory/` store** and the **`remember`** skill are *orchestrated* if present,
-  but are not hard dependencies — the relevant phases simply no-op or fall back to a manual
-  checklist when they're absent.
+- The agent's **memory** and a **handoff skill** (e.g. `remember`) are used if present, but are
+  not hard dependencies — without memory the skill proposes a line for your `AGENTS.md` or
+  `CLAUDE.md`, and without a handoff skill it drafts the handoff and asks before saving it.
 - Cross-platform — no macOS-only tooling.
 
 ## License

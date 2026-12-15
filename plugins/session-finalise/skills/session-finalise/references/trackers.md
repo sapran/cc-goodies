@@ -8,7 +8,7 @@ if it offers that capability; a tool that merely mentions "task" or "issue" with
 read/write surface doesn't.
 
 - **Available tools:** scan currently-available tools for one offering that capability.
-- **Project config:** check `.mcp.json` and `.claude/settings*.json` `enabledPlugins`.
+- **Project config:** check the project's MCP and plugin configuration (e.g. `.mcp.json`).
 - **CLIs:** `command -v gh` (and any other tracker CLI the project uses).
 
 Then, for each tracker referenced this session:
