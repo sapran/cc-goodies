@@ -30,12 +30,12 @@ model and the user distinguish this command from others at a glance.
 
 #### Scenario: Trimmed descriptions
 
-- **WHEN** the `statusline-install`, `statusline-uninstall`, or `project-scope` command is loaded
+- **WHEN** the `statusline-install` or `statusline-uninstall` command is loaded
 - **THEN** its `description` is ≤ ~60 characters, verb-first, and still conveys purpose
 
 #### Scenario: Alias command description defers to its skill
 
-- **WHEN** a command's entire body delegates to a skill (e.g. `/project-scope`)
+- **WHEN** a command's entire body delegates to a skill
 - **THEN** its description states the command's purpose in one clause and does not duplicate
   the skill's own trigger phrases or mechanism narrative
 
@@ -56,18 +56,18 @@ re-reading the trimmed text.
 
 #### Scenario: Skill frontmatter carries version
 
-- **WHEN** the `session-finalise` or `project-scope` `SKILL.md` is loaded
+- **WHEN** a plugin's `SKILL.md`, such as the `session-finalise` one, is loaded
 - **THEN** its frontmatter declares a version equal to the plugin's `plugin.json` version —
-  `metadata.version` for `session-finalise`, top-level `version` for `project-scope`
+  `metadata.version` for `session-finalise`
 
 #### Scenario: Third-person skill description
 
-- **WHEN** the `session-finalise` or `project-scope` skill description is read
+- **WHEN** a plugin's skill description, such as the `session-finalise` one, is read
 - **THEN** it is phrased in the third person and still lists its trigger phrases/scenarios
 
 #### Scenario: Description carries trigger surface, not capability prose
 
-- **WHEN** the `project-scope` or `session-finalise` `SKILL.md` description is read
+- **WHEN** a plugin's `SKILL.md` description, such as the `session-finalise` one, is read
 - **THEN** it lists the phrases and scenarios that should activate the skill, and does not
   restate the mechanism or capability narrative the plugin's README already carries
 
@@ -94,18 +94,6 @@ fire-and-forget hooks.
 - **WHEN** the `voice-notify` plugin manifest is loaded
 - **THEN** each of its Notification and Stop hook handlers declares a numeric `timeout`
 
-### Requirement: Skill bodies stay within the size guideline
-
-A `SKILL.md` body SHALL stay under the ~3,000-word guideline, with detailed reference
-material, quick-reference tables, and extensive examples moved into `references/` and
-pointed to from `SKILL.md`; every referenced file SHALL exist.
-
-#### Scenario: project-scope skill trimmed
-
-- **WHEN** the `project-scope` `SKILL.md` is loaded after this change
-- **THEN** its body is under ~3,000 words and references the externalized `references/`
-  files, all of which exist on disk
-
 ### Requirement: Deliberate best-practice deviations are documented conventions
 
 Where the marketplace deliberately deviates from a best-practice item, the deviation SHALL
@@ -129,7 +117,7 @@ always-on plugin catalog; the README is read on demand.
 
 #### Scenario: Entry within the length guideline
 
-- **WHEN** the `project-scope` or `session-finalise` marketplace entry is read
+- **WHEN** a plugin's marketplace entry, such as the `session-finalise` one, is read
 - **THEN** its `description` is within roughly 50–200 characters
 
 #### Scenario: Entry states purpose, not mechanism
@@ -145,3 +133,15 @@ always-on plugin catalog; the README is read on demand.
 - **THEN** none of the three duplicates capability or mechanism prose that lives in the
   README, and each is sized to its own guideline (skill: trigger phrases and scenarios;
   command: ~60 characters; marketplace entry: ~50–200 characters)
+
+### Requirement: Plugin skill bodies stay within the size guideline
+
+A plugin `SKILL.md` body SHALL stay under the ~3,000-word guideline, with detailed reference
+material, quick-reference tables, and extensive examples moved into `references/` and
+pointed to from `SKILL.md`; every referenced file SHALL exist.
+
+#### Scenario: session-finalise skill body within the guideline
+
+- **WHEN** the `session-finalise` `SKILL.md` is loaded
+- **THEN** its body is under ~3,000 words and references the externalized `references/`
+  files, all of which exist on disk

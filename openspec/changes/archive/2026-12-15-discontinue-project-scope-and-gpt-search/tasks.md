@@ -10,9 +10,9 @@
 
 - [x] 2.1 Verify the marketplace manifest parses and registers exactly the six remaining plugins, and the active docs no longer advertise either retired plugin.
 - [x] 2.2 Validate the OpenSpec change with `openspec validate discontinue-project-scope-and-gpt-search --strict`.
-- [ ] 2.3 Archive the change with `openspec archive discontinue-project-scope-and-gpt-search --yes`. Verify the updated requirements and that the three retired published spec files are gone. Use `rmdir` if archive leaves any of their empty capability directories behind.
+- [x] 2.3 Archive the change with `openspec archive discontinue-project-scope-and-gpt-search --yes`. Verify the updated requirements and that the three retired published spec files are gone. Use `rmdir` if archive leaves any of their empty capability directories behind.
 
 ## 3. Deliver
 
-- [ ] 3.1 Commit the change and its archive on `develop`, excluding unrelated local files.
-- [ ] 3.2 Push `develop` and verify the remote branch points to the delivered commit.
+- [x] 3.1 Commit the change and its archive on `develop`, excluding unrelated local files.
+- [x] 3.2 Push `develop` and verify the remote branch points to the delivered commit.
