@@ -2,7 +2,9 @@
 
 ## Purpose
 TBD - created by archiving change audit-plugin-best-practices. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: Rubric derived from cross-checked authoritative sources
 
 The audit SHALL derive its conformance rubric from the bundled `plugin-dev` skill set
@@ -38,11 +40,10 @@ directory-structure conventions, and machine validation.
 
 ### Requirement: Every plugin assessed against every applicable rubric item
 
-The audit SHALL assess all seven plugins (`voice-notify`, `statusline`, `git-guard`,
-`shell-guard`, `rtk-hook`, `session-finalise`, `project-scope`) plus the top-level
-`marketplace.json`. Each applicable (plugin, rubric item) pair SHALL receive a verdict of
-`pass`, `gap`, or `not-applicable`. Every `gap` SHALL carry file:line evidence and a
-severity; every `not-applicable` SHALL carry a reason.
+The audit SHALL assess every plugin registered in the marketplace when it runs, plus the
+top-level `marketplace.json`. Each applicable (plugin, rubric item) pair SHALL receive a
+verdict of `pass`, `gap`, or `not-applicable`. Every `gap` SHALL carry file:line evidence and
+a severity; every `not-applicable` SHALL carry a reason.
 
 #### Scenario: Complete coverage matrix
 
@@ -84,4 +85,3 @@ any plugin manifest, script, command, skill, README, or the `marketplace.json` e
 
 - **WHEN** the audit runs to completion
 - **THEN** no file under `plugins/` and no `marketplace.json` entry has been modified
-

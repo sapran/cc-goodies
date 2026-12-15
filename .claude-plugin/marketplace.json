@@ -5,8 +5,8 @@
     "url": "https://github.com/sapran"
   },
   "metadata": {
-    "description": "Developer-experience extras for Claude Code: spoken notifications, an enriched statusline, a protected-branch guard, a dangerous-command guard, an RTK token-optimizer hook, an end-of-session finaliser, a per-project tool scoper, and a Codex-MCP web-research helper.",
-    "version": "0.15.0",
+    "description": "Developer-experience extras for Claude Code: spoken notifications, an enriched statusline, a protected-branch guard, a dangerous-command guard, an RTK token-optimizer hook, and an end-of-session finaliser.",
+    "version": "0.17.0",
     "repository": "https://github.com/sapran/cc-goodies"
   },
   "plugins": [
@@ -39,16 +39,6 @@
       "name": "session-finalise",
       "source": "./plugins/session-finalise",
       "description": "End-of-session housekeeping: an auto-activating checklist (durable memory, handoff, tracker updates, commit/stash, cleanup) plus a /session-finalise command, confirming every irreversible step."
-    },
-    {
-      "name": "project-scope",
-      "source": "./plugins/project-scope",
-      "description": "Scope a project's plugins, MCP servers and skills to a stated theme: consented per-bucket install/uninstall plus a leaner .claude/settings.json."
-    },
-    {
-      "name": "gpt-search",
-      "source": "./plugins/gpt-search",
-      "description": "Deep web research from a Claude Code session via the Codex MCP, with project-local cache reuse. Auto-activating skill plus a /gpt-search command. Brings your own Codex MCP; ships no .mcp.json."
     }
   ]
 }

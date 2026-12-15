@@ -1,6 +1,5 @@
 ---
 name: session-finalise
-version: 0.3.1
 description: >-
   This skill should be used when wrapping up, closing out, or ending a work session —
   "finalise the session", "wrap up", "we're done for today", "let's close out", "save state
@@ -8,15 +7,17 @@ description: >-
   facts not yet saved to memory, a handoff not written, uncommitted or unpushed work, scratch/temp
   files left behind, stale or merged git worktrees, or tracker tasks (GitHub/Asana/Linear/Jira/etc.)
   left un-updated.
+metadata:
+  version: "0.4.0"
 ---
 
 # Session Finalise
 
 ## Overview
 
-End-of-session housekeeping. **Orchestrates the systems that already exist** — the per-project
-`memory/` store, the `remember` handoff skill, git, and whatever task trackers are wired — then
-cleans up. It does **not** reimplement memory or handoffs; it drives them.
+End-of-session housekeeping. **Orchestrates the systems that already exist** — the memory,
+handoff skill and task trackers of the agent harness running this skill, plus git — then cleans
+up. It does **not** reimplement memory or handoffs; it drives them.
 
 Core principle: **preserve work before deleting anything, and confirm every irreversible step.**
 
@@ -25,12 +26,14 @@ Core principle: **preserve work before deleting anything, and confirm every irre
 - User signals wrap-up: "finalise", "wrap up", "we're done", "close out", "before I stop".
 - Loose ends before stopping: unsaved facts, uncommitted work, scratch files, stale worktrees, tasks left un-updated.
 
-**Not for:** a mid-session checkpoint with no cleanup (use `remember` alone), or a session where nothing changed.
+**Not for:** a mid-session checkpoint with no cleanup (write a handoff alone), or a session where nothing changed.
 
 ## How to run
 
-Treat this as a **checklist, not a script.** Create one todo per *applicable* phase (use TodoWrite).
-Propose only the phases this session actually needs, and let the user drop any.
+Treat this as a **checklist, not a script.** Track one todo per *applicable* phase in the
+harness's task list, if it has one. Propose only the phases this session actually needs, and let
+the user drop any. Notes given with the invocation (e.g. "skip cleanup", "write a handoff") are
+instructions for this run.
 
 **The invariant — the only ordering rule that actually matters:** nothing is destroyed or
 discarded before it is saved and confirmed. Concretely: Cleanup runs only once any work it could
@@ -56,13 +59,13 @@ Surface uncommitted work and capture it — commit or stash — before Cleanup r
 
 ### Durable memory
 
-Reconcile the project's `MEMORY.md` against what this session established, rather than
-authoring from a schema. Read `references/memory.md`.
+Reconcile what the harness's memory already holds for this project against what this session
+established, rather than authoring from a schema. Read `references/memory.md`.
 
 ### Handoff
 
-Only if continuation is useful, or if asked. Read `references/handoff.md` — it delegates to the
-`remember` skill rather than hand-writing the handoff file.
+Only if continuation is useful, or if asked. Read `references/handoff.md` — it delegates to a
+handoff skill when one is reachable, and otherwise holds the draft-then-confirm fallback.
 
 ### Trackers
 
@@ -77,8 +80,7 @@ forward-looking). Skip if the session was trivial.
 ### Cleanup (CONFIRM each)
 
 Remove temp/scratch files and stale worktrees, each confirmed individually. Read
-`references/cleanup.md` before removing anything — it covers the worktree-plus-Claude-Code-project-dir
-rule this phase must not skip.
+`references/cleanup.md` before removing anything.
 
 ### Final report
 
@@ -88,8 +90,11 @@ confirmed before it executed. Terse in tone; checkable in structure.
 
 ## Safety gates
 
-- **Confirm before:** deleting any file, any commit, any push, removing a worktree, removing a
-  Claude Code project dir.
+- **Confirm before:** deleting any file, any commit, any push, removing a worktree, writing a
+  handoff file, editing the project's instruction file.
+- **Confirmation is the user's answer in the conversation.** A harness that auto-approves tool
+  calls has not confirmed anything. If the user cannot answer (a non-interactive or unattended
+  run), do the read-only work and report the proposed changes instead of making them.
 - **Never** commit to `main`; **never** push without confirmation.
 - Treat `.env` and credentials per the user's security rules — never echo secret values.
 - If a step's preconditions don't hold (e.g. no uncommitted changes), say so and skip it; don't invent work.

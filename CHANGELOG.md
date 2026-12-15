@@ -7,6 +7,34 @@ project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-15
+
+### Removed
+
+- **`project-scope` plugin.** If you installed it, run `/plugin uninstall project-scope@cc-goodies`.
+  Uninstalling does not undo what it did when you ran it: the changes it made to a project's
+  `.claude/settings.json` (skill overrides, denied MCP servers, `skillListingBudgetFraction`)
+  stay until you revert them by hand, and so do the project-scope plugin uninstalls it made.
+- **`gpt-search` plugin.** If you installed it, run `/plugin uninstall gpt-search@cc-goodies`.
+  Its on-use cache `.claude/cache/search/` stays in your projects; delete it if you want.
+
+## [0.16.0] - 2026-12-15
+
+### Changed
+
+- **`session-finalise` runs in any agent that reads Agent Skills** (plugin `0.3.1` → `0.4.0`).
+  The skill describes harness capabilities (task list, memory, handoff skill, subagents) instead
+  of Claude-Code-only names, and its version moved to `metadata.version`. Without a handoff skill
+  it drafts the handoff and asks before saving; without memory it proposes a line for the
+  project's instruction file. Auto-approval or an unattended run is not confirmation. Cleanup no
+  longer deletes Claude Code project dirs. The README documents install in Codex CLI, OpenCode
+  and omp.
+
+### Removed
+
+- **`/session-finalise` alias command.** The skill runs by the same name, so typing
+  `/session-finalise` still works.
+
 ## [0.15.0] - 2026-07-29
 
 ### Added
