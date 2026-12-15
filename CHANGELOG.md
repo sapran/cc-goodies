@@ -7,6 +7,23 @@ project aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-15
+
+### Changed
+
+- **`session-finalise` runs in any agent that reads Agent Skills** (plugin `0.3.1` → `0.4.0`).
+  The skill describes harness capabilities (task list, memory, handoff skill, subagents) instead
+  of Claude-Code-only names, and its version moved to `metadata.version`. Without a handoff skill
+  it drafts the handoff and asks before saving; without memory it proposes a line for the
+  project's instruction file. Auto-approval or an unattended run is not confirmation. Cleanup no
+  longer deletes Claude Code project dirs. The README documents install in Codex CLI, OpenCode
+  and omp.
+
+### Removed
+
+- **`/session-finalise` alias command.** The skill runs by the same name, so typing
+  `/session-finalise` still works.
+
 ## [0.15.0] - 2026-07-29
 
 ### Added
